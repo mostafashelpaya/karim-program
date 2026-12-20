@@ -5514,3 +5514,11 @@ body{font-family:var(--c-sans)}
   #root .karim-flow:has(> .karim-figure) > .karim-figure{overflow:hidden!important;display:flex!important;align-items:center!important;justify-content:center!important}
   #root .karim-flow:has(> .karim-figure) > .karim-figure svg{max-height:100%!important;max-width:100%!important;height:auto!important}
 }
+@media (min-width:1000px){
+  #root .karim-flow:has(> .karim-figure) > .file-header{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important}
+  #root .karim-flow:has(> .karim-figure) > .file-header .file-title{text-align:left!important}
+  #root .karim-flow:has(> .karim-figure) > .file-fact{align-items:flex-start!important;text-align:left!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-name{text-align:left!important;margin-top:2px!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-figure{padding:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-figure svg{height:100%!important;width:100%!important;max-height:none!important;max-width:100%!important}
+}
