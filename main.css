@@ -5501,7 +5501,7 @@ body{font-family:var(--c-sans)}
 /* phones: breathing room between the clock and the pills */
 @media (max-width:520px){
   #root .karim-timer{gap:16px 12px!important}
-  #root .karim-timer>*:first-child{flex:1 1 100%!important;margin-bottom:4px}
+  #root .karim-timer>*:first-child{flex:1 1 100%!important;margin-bottom:8px}
 }
 @media (min-width:1000px){
   #root .karim-flow:has(> .karim-figure) > .karim-figure{position:static!important;height:auto!important;min-height:0!important;grid-row:3!important;grid-column:1!important;align-self:start!important}
