@@ -5317,3 +5317,117 @@ body {
   }
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
+
+
+/* ===== Console direction (B) — presentation only ===== */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --c-bg:#0b0e10; --c-panel:#14181b; --c-panel-2:#181d21;
+  --c-line:#232a2e; --c-line-2:#2b343a;
+  --c-ink:#e9efec; --c-ink-2:#b9c6c1; --c-muted:#82948e;
+  --c-mint:#8de1bf; --c-green:#17b486;
+  --c-sans:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --c-ar:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --c-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+html,body{background:var(--c-bg)!important;color:var(--c-ink)}
+body{font-family:var(--c-sans)}
+#root{max-width:none!important;padding:0!important;margin:0!important}
+
+/* shell */
+#root > .file-card{
+  max-width:1180px!important;margin:0 auto!important;padding:0 14px 56px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start;
+}
+/* top bar */
+#root .file-header{
+  position:sticky;top:0;z-index:30;margin:0 -14px;padding:11px 14px;
+  background:rgba(11,14,16,.94);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--c-line);display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#root .file-title{font-family:var(--c-sans)!important;font-size:15px!important;font-weight:800!important;letter-spacing:-.01em;margin:0;line-height:1.2}
+#root .file-title::before{content:"MS";display:inline-grid;place-items:center;width:30px;height:30px;margin-right:10px;border-radius:9px;
+  background:linear-gradient(160deg,#1d3a31,#14181b);border:1px solid #2c4a40;color:var(--c-mint);font:800 11px var(--c-sans);letter-spacing:.06em;vertical-align:middle}
+#root .file-fact{font-family:var(--c-mono)!important;font-size:10.5px!important;letter-spacing:.02em;color:var(--c-muted)!important;margin:0!important;order:3;flex-basis:100%}
+#root .file-intro{display:none!important}
+#root .fathy-ar-title{font-family:var(--c-ar);font-size:12.5px;color:var(--c-muted);margin:-4px 0 0;order:2}
+#root .fathy-coach{display:none!important}
+
+
+/* karim shell */
+#root > .file-card{max-width:none!important;padding:0!important;background:transparent!important;display:block!important}
+#root .karim-flow{max-width:1180px;margin:0 auto;padding:0 14px 56px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr);align-content:start}
+#root .karim-flow > *{min-width:0}
+#root .karim-block,#root .karim-status,#root .karim-list,#root .karim-note{
+  background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;padding:16px!important;margin:0!important}
+#root .karim-block p{margin:0!important}
+#root .karim-bi{display:block}
+#root .karim-bi > span{display:block}
+#root .karim-bi > span[lang=ar]{font-family:var(--c-ar);font-size:12px;color:var(--c-muted);margin-top:2px;direction:rtl;text-align:left}
+#root .karim-block .karim-bi > span:first-child{font-size:13.5px;font-weight:600;color:var(--c-ink)}
+/* week selector */
+#root .karim-weeks{display:flex;gap:8px;overflow-x:auto;margin:0 -14px;padding:2px 14px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+#root .karim-weeks::-webkit-scrollbar{display:none}
+#root .karim-weeks button{flex:none;min-width:44px;height:40px;border-radius:12px;border:1px solid var(--c-line);
+  background:var(--c-panel);color:var(--c-ink-2);font:700 13px var(--c-mono);cursor:pointer}
+#root .karim-weeks button[aria-pressed=true]{background:linear-gradient(160deg,#17322a,#14181b);border-color:#2e5346;color:#fff}
+/* status */
+#root .karim-status strong{display:block;font-family:var(--c-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+#root .karim-status strong .karim-bi > span:first-child{font-family:var(--c-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+#root .karim-status p{margin:8px 0 0;font-size:13.5px;color:var(--c-ink-2)}
+/* day rows */
+#root .karim-list{display:grid;gap:2px;padding:8px!important}
+#root .karim-row{display:grid!important;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:12px;
+  padding:12px 10px!important;border-bottom:1px solid var(--c-line);text-decoration:none;border-radius:8px}
+#root .karim-row:last-child{border-bottom:0}
+#root .karim-row:hover{background:var(--c-panel-2)}
+#root .karim-row .karim-index{font-family:var(--c-mono);font-size:11px;color:var(--c-muted)}
+#root .karim-row .karim-bi > span:first-child{font-size:13.5px;font-weight:700;color:var(--c-ink)}
+#root .karim-row > span[aria-hidden]{color:var(--c-mint);font-size:15px}
+#root .karim-small{font-size:11.5px;color:var(--c-muted);margin:0!important;padding:0 2px}
+#root .karim-small .karim-bi > span:first-child{font-size:11.5px;color:var(--c-muted);font-weight:400}
+#root .karim-note summary{font-family:var(--c-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--c-muted);cursor:pointer}
+#root .karim-note p{margin:10px 0 0;font-size:13px;color:var(--c-ink-2)}
+#root .karim-note .karim-bi > span:first-child{font-size:13px;font-weight:400;color:var(--c-ink-2)}
+#root .karim-footer{font-size:11px;color:var(--c-muted);text-align:center;padding:8px 0 0}
+@media (min-width:1000px){
+  #root .karim-flow{grid-template-columns:300px minmax(0,1fr);column-gap:14px}
+  #root .karim-flow > .file-header{grid-column:1/-1;margin:0;padding:14px 0;border-bottom:0}
+  #root .karim-weeks{grid-column:1;flex-direction:column;overflow:visible;margin:0;padding:14px;gap:6px;
+    background:var(--c-panel);border:1px solid var(--c-line);border-radius:16px;align-self:start;position:sticky;top:14px;
+    -webkit-mask-image:none;mask-image:none}
+  #root .karim-weeks button{width:100%;text-align:left;padding:0 12px;height:42px}
+  #root .karim-block,#root .karim-status,#root .karim-list,#root .karim-note,#root .karim-small,#root .karim-footer{grid-column:2}
+}
+
+/* pass 2 */
+#root .karim-status{display:block!important}
+#root .karim-status strong{display:block!important;margin:0!important;padding:0!important}
+#root .karim-status p{margin:6px 0 0!important}
+#root .karim-status .karim-bi>span:first-child{font-family:var(--c-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted);font-weight:500}
+#root .karim-status p .karim-bi>span:first-child{font-family:var(--c-sans);font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--c-ink-2);font-weight:400}
+#root .file-fact{font-family:var(--c-mono)!important;font-size:10.5px!important;color:var(--c-muted)!important;direction:ltr!important}
+#root .file-title{font-family:var(--c-sans)!important;font-size:15px!important;font-weight:800!important}
+@media (min-width:1000px){
+  #root .karim-flow{grid-template-rows:auto auto 1fr}
+  #root .karim-weeks{grid-column:1!important;grid-row:2/span 8!important;display:grid!important;grid-template-columns:repeat(4,1fr);gap:6px!important;
+    align-self:start;position:sticky;top:14px;padding:14px!important;max-height:none!important}
+  #root .karim-weeks button{width:auto!important;height:44px!important;text-align:center!important;padding:0!important}
+  #root .karim-flow > .karim-block{grid-column:2!important;grid-row:2!important}
+  #root .karim-flow > .karim-status{grid-column:2!important;grid-row:3!important}
+  #root .karim-flow > .karim-list{grid-column:2!important;grid-row:4!important}
+  #root .karim-flow > .karim-small{grid-column:2!important;grid-row:5!important}
+  #root .karim-flow > .karim-note{grid-column:2!important;grid-row:6!important}
+  #root .karim-flow > .karim-footer{grid-column:2!important;grid-row:7!important}
+}
+
+/* rail heading + sessions card (CSS only, no markup change) */
+@media (min-width:1000px){
+  #root .karim-weeks::before{content:"This week · الأسبوع";grid-column:1/-1;display:block;margin:0 0 8px;padding:0 2px 9px;
+    border-bottom:1px solid var(--c-line);font-family:var(--c-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--c-muted)}
+  #root .karim-weeks::after{content:"Days 4  ·  Weeks 8  ·  Muscle growth";grid-column:1/-1;display:block;margin:12px 0 0;padding:12px 0 0;
+    border-top:1px solid var(--c-line);font-family:var(--c-mono);font-size:11px;letter-spacing:.02em;color:var(--c-ink-2);line-height:1.9}
+}
