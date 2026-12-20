@@ -5318,7 +5318,6 @@ body {
 }
 /*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/
 
-
 /* ===== Console direction (B) — presentation only ===== */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
@@ -5457,4 +5456,15 @@ body{font-family:var(--c-sans)}
   #root .karim-timer{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
   #root .karim-timer>*:first-child{flex:1 1 100%!important}
   #root .karim-timer button{flex:1 1 46%!important;min-height:48px}
+}
+
+/* pass 4: timer row on one line at every width + clean label runs */
+#root .karim-timer{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
+#root .karim-timer button{width:auto!important;height:auto!important;min-height:48px;padding:0 18px!important}
+#root button.split-bi{display:inline-flex!important;align-items:baseline!important;justify-content:center!important;gap:7px!important}
+#root button.split-bi .btn-en{direction:ltr;unicode-bidi:isolate;line-height:1.2}
+#root button.split-bi .btn-ar{direction:rtl;unicode-bidi:isolate;line-height:1.2}
+@media (max-width:520px){
+  #root .karim-timer>*:first-child{flex:1 1 100%!important}
+  #root .karim-timer button{flex:1 1 46%!important}
 }

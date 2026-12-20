@@ -24,8 +24,27 @@
     if (i > 0) { p.textContent = t.slice(0, i).trim(); }
     p.dataset.fixed = '1';
   }
+  function splitBtns() {
+    var btns = document.querySelectorAll('#root button');
+    for (var k = 0; k < btns.length; k++) {
+      var b = btns[k];
+      if (b.children.length) continue;
+      var t = (b.textContent || '').trim();
+      if (!t || t.indexOf('\u00b7') < 0) continue;
+      var i = t.search(/[\u0600-\u06FF]/);
+      if (i < 0) continue;
+      var en = t.slice(0, i).replace(/[\u00b7\s]+$/, '').trim();
+      var ar = t.slice(i).replace(/^[\u00b7\s]+/, '').trim();
+      if (!en || !ar) continue;
+      b.textContent = '';
+      var s1 = document.createElement('span'); s1.className = 'btn-en'; s1.textContent = en;
+      var s2 = document.createElement('span'); s2.className = 'btn-ar'; s2.lang = 'ar'; s2.dir = 'rtl'; s2.textContent = ar;
+      b.appendChild(s1); b.appendChild(s2); b.classList.add('split-bi');
+    }
+  }
   var root = document.getElementById('root');
-  if (root) new MutationObserver(function(){split();fixName();}).observe(root, { childList: true, subtree: true });
+  if (root) new MutationObserver(function(){split();fixName();splitBtns();}).observe(root, { childList: true, subtree: true, characterData: true });
   split();
   fixName();
+  splitBtns();
 })();
