@@ -5451,3 +5451,10 @@ body{font-family:var(--c-sans)}
 /* keep the arabic subtitle clear of the sticky bar */
 #root .karim-flow{padding-top:6px}
 #root .file-header{margin-bottom:8px}
+
+/* move page: timer row breathing room on phones */
+@media (max-width:520px){
+  #root .karim-timer{display:flex!important;flex-wrap:wrap!important;gap:10px!important;align-items:center!important}
+  #root .karim-timer>*:first-child{flex:1 1 100%!important}
+  #root .karim-timer button{flex:1 1 46%!important;min-height:48px}
+}

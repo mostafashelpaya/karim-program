@@ -16,7 +16,16 @@
     var sep = document.createElement('span'); sep.className = 'meta-sep'; sep.textContent = ' · '; p.appendChild(sep);
     var b = document.createElement('span'); b.className = 'meta-ar'; b.lang = 'ar'; b.dir = 'rtl'; b.textContent = arText; p.appendChild(b);
   }
+  function fixName() {
+    var p = document.querySelector('#root .karim-name');
+    if (!p || p.dataset.fixed === '1') return;
+    var t = (p.textContent || '');
+    var i = t.indexOf(' · ');
+    if (i > 0) { p.textContent = t.slice(0, i).trim(); }
+    p.dataset.fixed = '1';
+  }
   var root = document.getElementById('root');
-  if (root) new MutationObserver(split).observe(root, { childList: true, subtree: true });
+  if (root) new MutationObserver(function(){split();fixName();}).observe(root, { childList: true, subtree: true });
   split();
+  fixName();
 })();
