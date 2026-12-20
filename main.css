@@ -5472,3 +5472,34 @@ body{font-family:var(--c-sans)}
   #root .karim-timer{flex-wrap:nowrap!important}
   #root .karim-timer button{padding:0 12px!important;min-width:0!important}
 }
+
+/* pass 5: move page as a real grid at desktop */
+@media (min-width:1000px){
+  #root .karim-flow:has(> .karim-figure){
+    display:grid!important;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important;
+    column-gap:22px!important;row-gap:16px!important;align-items:start!important;max-width:1000px;margin:0 auto}
+  #root .karim-flow:has(> .karim-figure) > .file-header{grid-column:1/-1;grid-row:1;margin:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-back{grid-column:1/-1;grid-row:1;justify-self:end;align-self:start}
+  #root .karim-flow:has(> .karim-figure) > .karim-name{grid-column:1/-1;grid-row:2;margin:0!important;text-align:left!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-figure{grid-column:1;grid-row:3;margin:0!important;width:100%!important;max-width:none!important;align-self:stretch}
+  #root .karim-flow:has(> .karim-figure) > .karim-figure svg{width:100%!important;height:auto!important;max-height:300px}
+  #root .karim-flow:has(> .karim-figure) > .karim-timer{
+    grid-column:2;grid-row:3;align-self:stretch;margin:0!important;box-sizing:border-box;
+    display:grid!important;grid-template-columns:1fr 1fr;gap:14px 12px!important;place-items:center;align-content:center;
+    border:1px solid var(--c-line);border-radius:18px;padding:24px 20px!important;min-height:180px}
+  #root .karim-flow:has(> .karim-figure) > .karim-timer > .karim-clock{grid-column:1/-1;font-size:44px!important;line-height:1;letter-spacing:-.02em}
+  #root .karim-flow:has(> .karim-figure) > .karim-timer > button{width:100%!important;min-height:46px!important;padding:0 12px!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-stats{grid-column:1/-1;grid-row:4;display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:14px!important;margin:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-stats > div{padding:16px 18px!important;border:1px solid var(--c-line);border-radius:14px}
+  #root .karim-flow:has(> .karim-figure) > .karim-stats strong{font-size:26px!important;line-height:1.1}
+  #root .karim-flow:has(> .karim-figure) > .file-link{grid-column:1/-1;grid-row:5;justify-self:start;align-self:center;margin:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-small{grid-column:1/-1;grid-row:6;margin:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-steps{grid-column:1/-1;grid-row:7;margin:0!important}
+  #root .karim-flow:has(> .karim-figure) > .karim-steps .file-button{width:auto!important;min-width:180px}
+  #root .karim-flow:has(> .karim-figure) > .karim-footer{grid-column:1/-1;grid-row:8;margin:0!important}
+}
+/* phones: breathing room between the clock and the pills */
+@media (max-width:520px){
+  #root .karim-timer{gap:16px 12px!important}
+  #root .karim-timer>*:first-child{flex:1 1 100%!important;margin-bottom:4px}
+}
