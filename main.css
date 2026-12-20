@@ -5468,3 +5468,7 @@ body{font-family:var(--c-sans)}
   #root .karim-timer>*:first-child{flex:1 1 100%!important}
   #root .karim-timer button{flex:1 1 46%!important}
 }
+@media (min-width:521px){
+  #root .karim-timer{flex-wrap:nowrap!important}
+  #root .karim-timer button{padding:0 12px!important;min-width:0!important}
+}
