@@ -5447,3 +5447,7 @@ body{font-family:var(--c-sans)}
 #root .file-fact .meta-en{direction:ltr;unicode-bidi:isolate}
 #root .file-fact .meta-sep{display:none!important}
 #root .file-fact .meta-ar{direction:rtl;unicode-bidi:isolate;text-align:right}
+
+/* keep the arabic subtitle clear of the sticky bar */
+#root .karim-flow{padding-top:6px}
+#root .file-header{margin-bottom:8px}
