@@ -100,10 +100,10 @@
     var ex = (t.textContent || '').trim();
     var flow = q('#root .karim-flow');
     if (!flow) return;
+    var hdr = q(':scope > .file-header', flow);
     var ph = q(':scope > .pagehead', flow);
-    if (!ph) {
-      ph = document.createElement('div'); ph.className = 'pagehead';
-      var hdr = q(':scope > .file-header', flow);
+    if (!ph) { ph = document.createElement('div'); ph.className = 'pagehead'; }
+    if (hdr ? ph.previousElementSibling !== hdr : flow.firstElementChild !== ph) {
       flow.insertBefore(ph, hdr ? hdr.nextSibling : flow.firstChild);
     }
     var back = null;
