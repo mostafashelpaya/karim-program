@@ -79,7 +79,7 @@
       if (w) RAIL = w.cloneNode(true);
       return;
     }
-    if (!PROG || !PROG.t) return;
+    if (!PROG || !PROG.t) PROG = { t: 'Karim \u00b7 \u0643\u0631\u064a\u0645', f: '4 days \u00b7 8 weeks | \u0664 \u0623\u064a\u0627\u0645 \u00b7 \u0668 \u0623\u0633\u0627\u0628\u064a\u0639' };
     var ex = (t.textContent || '').trim();
     if (t.textContent !== PROG.t) t.textContent = PROG.t;
     if (f && PROG.f && (f.textContent || '').trim() !== PROG.f) { f.textContent = PROG.f; f.dataset.split = '0'; }
