@@ -49,6 +49,19 @@
   splitBtns();
 })();
 
+/* the notice strip's real height, so the fixed app shell starts below it */
+(function(){
+  function measure(){
+    var n=document.querySelector('.ms-personal');
+    var h=n?Math.ceil(n.getBoundingClientRect().height):0;
+    if(h) document.documentElement.style.setProperty('--ms-nh', h+'px');
+  }
+  measure();
+  addEventListener('resize',measure);
+  addEventListener('load',measure);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(measure);
+  setTimeout(measure,300); setTimeout(measure,1200);
+})();
 /* inner pages keep the program header, and the week rail comes along */
 (function () {
   'use strict';
@@ -60,34 +73,32 @@
     if (!t) return;
     var f = q('#root .file-fact');
     if (!inner()) {
-      PROG = { t: (t.textContent || '').trim(), f: f ? (f.textContent || '').trim() : '' };
+      var txt = (t.textContent || '').trim();
+      if (txt) PROG = { t: txt, f: f ? (f.textContent || '').trim() : '' };
       var w = q('#root .karim-weeks');
       if (w) RAIL = w.cloneNode(true);
-      var old = q('#root .krail'); if (old) old.remove();
-      var main0 = q('#root main.file-card'); if (main0) main0.classList.remove('withrail');
       return;
     }
-    if (!PROG) return;
+    if (!PROG || !PROG.t) return;
     var ex = (t.textContent || '').trim();
     if (t.textContent !== PROG.t) t.textContent = PROG.t;
     if (f && PROG.f && (f.textContent || '').trim() !== PROG.f) { f.textContent = PROG.f; f.dataset.split = '0'; }
     var flow = q('#root .karim-flow');
     if (!flow) return;
     var ph = q(':scope > .pagehead', flow);
-    if (!ph) {
+    if (!ph && ex && ex !== PROG.t) {
       ph = document.createElement('div'); ph.className = 'pagehead';
       var h = document.createElement('p'); h.className = 'kh1'; h.textContent = ex;
       ph.appendChild(h);
       flow.insertBefore(ph, flow.firstChild);
-    } else {
-      var hh = q('.kh1', ph);
-      if (hh && hh.textContent !== ex) hh.textContent = ex;
     }
-    var back = null;
-    [].forEach.call(flow.querySelectorAll('a'), function (a) {
-      if (!back && /session|\u0627\u0644\u062c\u0644\u0633\u0629/i.test(a.textContent || '')) back = a;
-    });
-    if (back && back.parentElement !== ph) { back.className = 'kback'; ph.insertBefore(back, ph.firstChild); }
+    if (ph) {
+      var back = null;
+      [].forEach.call(flow.querySelectorAll('a'), function (a) {
+        if (!back && /session|\u0627\u0644\u062c\u0644\u0633\u0629/i.test(a.textContent || '')) back = a;
+      });
+      if (back && back.parentElement !== ph) { back.className = 'kback'; ph.insertBefore(back, ph.firstChild); }
+    }
     var main = q('#root main.file-card');
     if (main && RAIL && window.innerWidth >= 1100) {
       main.classList.add('withrail');
@@ -102,7 +113,7 @@
     run();
     var r = document.getElementById('root');
     if (r) new MutationObserver(run).observe(r, { childList: true, subtree: true });
-    addEventListener('hashchange', function () { setTimeout(run, 60); });
+    addEventListener('hashchange', function () { setTimeout(run, 80); });
     addEventListener('resize', run);
     setTimeout(run, 500); setTimeout(run, 1500);
   }
