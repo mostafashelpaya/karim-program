@@ -66,6 +66,11 @@
 (function () {
   'use strict';
   var PROG = null, RAIL = null;
+  var ST = document.createElement('style');
+  ST.textContent = 'html.k-inner #root .file-title{font-size:0!important}'
+    + 'html.k-inner #root .file-title::after{content:"Karim \u00b7 \u0643\u0631\u064a\u0645";font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:inherit}'
+    + 'html.k-inner #root .file-fact{display:none!important}';
+  document.head.appendChild(ST);
   function q(s, r) { return (r || document).querySelector(s); }
   function inner() { return /^#\/(move|day)/.test(location.hash || ''); }
   function run() {
@@ -75,30 +80,26 @@
     if (!inner()) {
       var txt = (t.textContent || '').trim();
       if (txt) PROG = { t: txt, f: f ? (f.textContent || '').trim() : '' };
+      document.documentElement.classList.remove('k-inner');
       var w = q('#root .karim-weeks');
       if (w) RAIL = w.cloneNode(true);
       return;
     }
-    if (!PROG || !PROG.t) PROG = { t: 'Karim \u00b7 \u0643\u0631\u064a\u0645', f: '4 days \u00b7 8 weeks | \u0664 \u0623\u064a\u0627\u0645 \u00b7 \u0668 \u0623\u0633\u0627\u0628\u064a\u0639' };
+    if (!PROG || !PROG.t) PROG = { t: 'Karim \u00b7 \u0643\u0631\u064a\u0645', f: '4 days \u00b7 8 weeks' };
+    document.documentElement.classList.add('k-inner');
     var ex = (t.textContent || '').trim();
-    if (t.textContent !== PROG.t) t.textContent = PROG.t;
-    if (f && PROG.f && (f.textContent || '').trim() !== PROG.f) { f.textContent = PROG.f; f.dataset.split = '0'; }
     var flow = q('#root .karim-flow');
     if (!flow) return;
     var ph = q(':scope > .pagehead', flow);
-    if (!ph && ex && ex !== PROG.t) {
-      ph = document.createElement('div'); ph.className = 'pagehead';
-      var h = document.createElement('p'); h.className = 'kh1'; h.textContent = ex;
-      ph.appendChild(h);
-      flow.insertBefore(ph, flow.firstChild);
-    }
-    if (ph) {
-      var back = null;
-      [].forEach.call(flow.querySelectorAll('a'), function (a) {
-        if (!back && /session|\u0627\u0644\u062c\u0644\u0633\u0629/i.test(a.textContent || '')) back = a;
-      });
-      if (back && back.parentElement !== ph) { back.className = 'kback'; ph.insertBefore(back, ph.firstChild); }
-    }
+    if (!ph) { ph = document.createElement('div'); ph.className = 'pagehead'; flow.insertBefore(ph, flow.firstChild); }
+    var back = null;
+    [].forEach.call(document.querySelectorAll('#root a'), function (a) {
+      if (!back && /session|\u0627\u0644\u062c\u0644\u0633\u0629/i.test(a.textContent || '')) back = a;
+    });
+    if (back && back.parentElement !== ph) { back.className = 'kback'; ph.insertBefore(back, ph.firstChild); }
+    var h = q('.kh1', ph);
+    if (!h) { h = document.createElement('p'); h.className = 'kh1'; ph.appendChild(h); }
+    if (ex && h.textContent !== ex) h.textContent = ex;
     var main = q('#root main.file-card');
     if (main && RAIL && window.innerWidth >= 1100) {
       main.classList.add('withrail');
@@ -111,11 +112,9 @@
   }
   function start() {
     run();
-    var r = document.getElementById('root');
-    if (r) new MutationObserver(run).observe(r, { childList: true, subtree: true });
-    addEventListener('hashchange', function () { setTimeout(run, 80); });
+    addEventListener('hashchange', function () { setTimeout(run, 80); setTimeout(run, 600); });
     addEventListener('resize', run);
-    setTimeout(run, 500); setTimeout(run, 1500);
+    [120, 400, 900, 1800, 3000].forEach(function (d) { setTimeout(run, d); });
   }
   if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
