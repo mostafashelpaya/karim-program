@@ -70,6 +70,7 @@
   ST.textContent = 'html.k-inner #root .file-title{font-size:0!important}'
     + 'html.k-inner #root .file-title::after{content:"Karim \u00b7 \u0643\u0631\u064a\u0645";font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:inherit}'
     + 'html.k-inner #root .file-fact{display:none!important}'
+    + 'html.k-inner #root .karim-name{display:none!important}'
     + 'html.k-inner #root .pagehead{max-width:1180px!important;margin:0 auto!important;padding:8px 14px 10px!important;width:100%!important;box-sizing:border-box!important}'
     + '@media (min-width:1000px){html.k-inner #root .karim-flow{grid-template-rows:auto auto auto 1fr!important}'
     + 'html.k-inner #root .karim-flow > .pagehead{grid-column:1/-1!important;grid-row:2!important;max-width:none!important;padding:0 0 10px!important}'
@@ -114,6 +115,13 @@
     var h = q('.kh1', ph);
     if (!h) { h = document.createElement('p'); h.className = 'kh1'; ph.appendChild(h); }
     if (ex && h.textContent !== ex) h.textContent = ex;
+    var ar = q('#root .karim-name');
+    var arT = ar ? (ar.textContent || '').trim() : '';
+    if (arT) {
+      var ha = q('.kh1-ar', ph);
+      if (!ha) { ha = document.createElement('p'); ha.className = 'kh1-ar'; ha.setAttribute('lang', 'ar'); ph.appendChild(ha); }
+      if (ha.textContent !== arT) ha.textContent = arT;
+    }
     var main = q('#root main.file-card');
     if (main && RAIL && window.innerWidth >= 1100) {
       main.classList.add('withrail');
