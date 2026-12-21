@@ -5532,3 +5532,8 @@ body{font-family:var(--c-sans)}
     text-align:right!important;line-height:1.4}
   #root .file-fact .meta-ar{display:none!important}
 }
+
+/* --- the notice strip becomes the fixed opaque strip the gym page carries --- */
+.ms-personal{position:fixed!important;top:0;left:0;right:0;margin:0!important;z-index:70;
+  background:var(--c-bg,#0b0e10)!important;border-bottom:1px solid rgba(255,255,255,.08)}
+#root{top:var(--ms-nh)!important}
