@@ -112,11 +112,9 @@
   }
   function start() {
     run();
-    var r = document.getElementById('root');
-    if (r) new MutationObserver(run).observe(r, { childList: true, subtree: true });
-    addEventListener('hashchange', function () { setTimeout(run, 80); });
+    addEventListener('hashchange', function () { setTimeout(run, 80); setTimeout(run, 600); });
     addEventListener('resize', run);
-    setTimeout(run, 500); setTimeout(run, 1500);
+    [120, 400, 900, 1800, 3000].forEach(function (d) { setTimeout(run, d); });
   }
   if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
