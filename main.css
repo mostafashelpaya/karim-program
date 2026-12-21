@@ -5541,3 +5541,7 @@ body{font-family:var(--c-sans)}
 /* header block sits left, like the other two */
 #root .file-header{justify-content:flex-start!important;align-items:flex-start!important;text-align:left!important}
 #root .file-header .file-title{text-align:left!important}
+
+/* the program goal card, the same card the other two carry */
+#root .karim-block{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
+  border-radius:14px!important;padding:12px 14px!important}
