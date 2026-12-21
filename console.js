@@ -70,7 +70,7 @@
   ST.textContent = 'html.k-inner #root .file-title{font-size:0!important}'
     + 'html.k-inner #root .file-title::after{content:"Karim \u00b7 \u0643\u0631\u064a\u0645";font-size:15px;font-weight:800;letter-spacing:-.01em;line-height:1.2;color:inherit}'
     + 'html.k-inner #root .file-fact{display:none!important}'
-    + 'html.k-inner #root .pagehead{max-width:1180px!important;margin:0 auto!important;padding:0 14px 10px!important;width:100%!important;box-sizing:border-box!important}';
+    + 'html.k-inner #root .pagehead{max-width:1180px!important;margin:0 auto!important;padding:8px 14px 10px!important;width:100%!important;box-sizing:border-box!important}';
   document.head.appendChild(ST);
   function q(s, r) { return (r || document).querySelector(s); }
   function inner() { return /^#\/(move|day)/.test(location.hash || ''); }
