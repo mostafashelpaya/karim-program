@@ -5545,3 +5545,23 @@ body{font-family:var(--c-sans)}
 /* the program goal card, the same card the other two carry */
 #root .karim-block{background:var(--c-panel)!important;border:1px solid var(--c-line)!important;
   border-radius:14px!important;padding:12px 14px!important}
+
+/* the inner pages keep the program header; back chip and page title live in the page */
+#root .pagehead{display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:6px;margin:2px 0 12px}
+#root .pagehead .kback{display:inline-flex!important;align-items:center!important;gap:6px!important;
+  padding:7px 12px!important;border-radius:999px!important;border:1px solid var(--c-line-2)!important;
+  background:var(--c-panel)!important;font-size:12px!important;color:var(--c-ink-2)!important;text-decoration:none!important}
+#root .pagehead .kh1{font-size:22px!important;font-weight:800!important;letter-spacing:-.01em;margin:0;color:var(--c-ink)!important}
+#root .pagehead .kh1-ar{font-size:13px!important;color:var(--c-muted)!important;margin:0}
+#root .file-link{display:flex!important;align-items:center!important;gap:8px!important;
+  margin:10px 0!important;padding:10px 12px!important;border-radius:10px!important;
+  border:1px solid rgba(141,225,191,.35)!important;background:rgba(141,225,191,.08)!important;
+  color:var(--c-mint)!important;font-size:12.5px!important;font-weight:600!important;text-decoration:none!important}
+
+@media (min-width:1100px){
+  #root main.file-card.withrail{display:grid!important;grid-template-columns:300px minmax(0,1fr)!important;column-gap:32px}
+  #root main.file-card.withrail > .karim-flow{grid-column:2;min-width:0}
+  #root main.file-card.withrail > .krail{grid-column:1;grid-row:1;align-self:start;position:sticky;
+    top:calc(var(--ms-nh,90px) + 20px);padding:0;margin:0}
+}
