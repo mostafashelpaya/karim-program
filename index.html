@@ -244,7 +244,7 @@ html,body{background:#100e0b!important}
 #root .karim-figure{border-radius:10px!important;border:1px solid rgba(226,192,138,.14)!important;overflow:hidden!important}
 </style>
 <style id="c2k-bar">
-.rp-bar{position:static!important;background:#100e0b!important;border:0!important;border-top:1px solid rgba(226,192,138,.20)!important;border-radius:0!important;box-shadow:0 -10px 24px rgba(0,0,0,.45)!important;backdrop-filter:none!important;padding:12px 16px!important;gap:10px!important}
+.rp-bar{background:#100e0b!important;border:0!important;border-top:1px solid rgba(226,192,138,.20)!important;border-radius:0!important;box-shadow:0 -10px 24px rgba(0,0,0,.45)!important;backdrop-filter:none!important;padding:12px 16px!important;gap:10px!important}
 .rp-bar .rp-btn,.rp-bar button{background:transparent!important;border:1px solid rgba(226,192,138,.35)!important;color:#e8d3ab!important;border-radius:10px!important;font-size:12px!important;letter-spacing:.04em!important}
 #c2k-spacer{display:block!important;height:86px!important;flex:0 0 86px!important;width:100%!important}
 </style>
@@ -256,14 +256,13 @@ html,body{background:#100e0b!important}
     return null;
   }
   function go(){
-    var b=document.querySelector(".rp-bar"); if(!b) return;
     var sc=scroller(); if(!sc) return;
-    if(b.parentElement!==sc){ sc.style.display="block"; sc.appendChild(b); }
-    b.style.position="static"; b.style.margin="20px 0 0"; b.style.width="auto";
-    sc.style.paddingBottom="130px"; sc.style.boxSizing="content-box";
+    if(!document.getElementById("c2k-spacer")){
+      var d=document.createElement("div"); d.id="c2k-spacer"; sc.appendChild(d);
+    }
   }
   document.addEventListener("DOMContentLoaded",go);
-  setInterval(go,800);
+  setInterval(go,900);
 })();
 </script>
 </body>
