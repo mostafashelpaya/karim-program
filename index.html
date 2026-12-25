@@ -241,7 +241,9 @@ body{padding-bottom:0!important}
     var sc=scroller();
     if(b.parentElement!==sc){ sc.appendChild(b); }
     b.style.position="static";
-    b.style.margin="20px 0 10px";
+    b.style.margin="18px 0 0";
+    sc.style.paddingBottom="96px";
+    sc.style.boxSizing="content-box";
   }
   document.addEventListener("DOMContentLoaded",go);
   setInterval(go,700);
