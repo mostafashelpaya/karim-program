@@ -229,5 +229,23 @@
 body{padding-bottom:0!important}
 #root{padding-bottom:8px!important}
 </style>
+<script id="c2k-move">
+(function(){
+  function scroller(){
+    var c=[].slice.call(document.querySelectorAll("body > div, body > main"));
+    for(var i=0;i<c.length;i++){ if(c[i].scrollHeight>c[i].clientHeight+20) return c[i]; }
+    return document.body;
+  }
+  function go(){
+    var b=document.querySelector(".rp-bar"); if(!b) return;
+    var sc=scroller();
+    if(b.parentElement!==sc){ sc.appendChild(b); }
+    b.style.position="static";
+    b.style.margin="20px 0 10px";
+  }
+  document.addEventListener("DOMContentLoaded",go);
+  setInterval(go,700);
+})();
+</script>
 </body>
 </html>
