@@ -260,6 +260,7 @@ html,body{background:#100e0b!important}
     var sc=scroller(); if(!sc) return;
     if(b.parentElement!==sc){ sc.style.display="block"; sc.appendChild(b); }
     b.style.position="static"; b.style.margin="20px 0 0"; b.style.width="auto";
+    sc.style.paddingBottom="130px"; sc.style.boxSizing="content-box";
   }
   document.addEventListener("DOMContentLoaded",go);
   setInterval(go,800);
