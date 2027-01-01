@@ -5565,3 +5565,7 @@ body{font-family:var(--c-sans)}
   #root main.file-card.withrail > .krail{grid-column:1;grid-row:1;align-self:start;position:sticky;
     top:calc(var(--ms-nh,90px) + 20px);padding:0;margin:0}
 }
+
+/* exercise demo figure: a little larger, same layout */
+#root .karim-flow:has(> .karim-figure) > .karim-figure svg{max-height:380px!important}
+#root .karim-flow:has(> .karim-figure) > .karim-figure,#root .karim-flow:has(> .karim-figure) > .karim-timer{min-height:380px!important}
