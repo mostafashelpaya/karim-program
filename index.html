@@ -288,6 +288,8 @@ h1{letter-spacing:-.035em}
 /* Coach's site identity, final pass: replaces the old bronze palette everywhere. */
 :root,#root{--c-bg:#0b0e13!important;--c-panel:#10151d!important;--c-panel-2:#121922!important;--c-ink:#f1f4f3!important;--c-ink-2:#ccd1cf!important;--c-muted:#9ba4a1!important;--c-mint:#12b981!important;--c-green:#12b981!important;--c-line:rgba(241,244,243,.14)!important;--c-line-2:rgba(241,244,243,.26)!important}
 html,body{background:#0b0e13!important}
+html.k-day #root .karim-flow{grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:12px!important}
+html.k-day #root .karim-back{justify-self:start!important;align-self:start!important}
 #root h1,#root h2,#root .karim-title,#root .file-title.file-title,#root .file-header h1,#root .file-header h2{font-family:'Instrument Serif',Georgia,serif!important;font-weight:300!important;letter-spacing:-.035em!important}
 #root .file-card,#root .karim-block,#root .file-header{background:#10151d!important;border:1px solid rgba(241,244,243,.12)!important}
 #root .karim-row{border-bottom:1px solid rgba(241,244,243,.08)!important}
@@ -310,8 +312,11 @@ html,body{background:#0b0e13!important}
 <script id="ms-day-links">
 /* The day cards are React Router links inside a MemoryRouter: the app changes
    page on tap. Their href still points at a path GitHub Pages does not serve
-   (/day?w=...), which would 404 if opened in a new tab. Rewrite only the href
-   so that fallback lands back on this program; never touch the tap itself. */
+   (/day?w=...), which would 404 if opened in a new tab, so only the fallback
+   href is rewritten. Taps are left entirely to the app.
+   The day view also parks its "All days" button in a zero-height grid row, so
+   the header and the back button overlap. html.k-day turns those rows into
+   content-sized ones. */
 (function(){
   function fix(){
     var root=document.getElementById('root'); if(!root) return;
@@ -320,6 +325,7 @@ html,body{background:#0b0e13!important}
       if(i<0) return;
       a.setAttribute('href','#/day?'+a.getAttribute('href').slice(i+5));
     });
+    document.documentElement.classList.toggle('k-day', !!root.querySelector('.karim-back'));
   }
   document.addEventListener('DOMContentLoaded',fix);
   new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
