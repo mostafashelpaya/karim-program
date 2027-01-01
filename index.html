@@ -308,19 +308,17 @@ html,body{background:#0b0e13!important}
 .rp-bar .rp-ar,.rp-bar .rp-ar *{color:#9ba4a1!important;-webkit-text-fill-color:#9ba4a1!important}
 </style>
 <script id="ms-day-links">
-/* Day links were pointing at https://mostafashelpaya.github.io/day?... (a 404).
-   The program is a hash app, so send them to #/day?... on this page instead. */
+/* The day cards are React Router links inside a MemoryRouter: the app changes
+   page on tap. Their href still points at a path GitHub Pages does not serve
+   (/day?w=...), which would 404 if opened in a new tab. Rewrite only the href
+   so that fallback lands back on this program; never touch the tap itself. */
 (function(){
   function fix(){
     var root=document.getElementById('root'); if(!root) return;
     root.querySelectorAll('a[href*="/day?"]').forEach(function(a){
       var i=a.getAttribute('href').indexOf('/day?');
       if(i<0) return;
-      var q=a.getAttribute('href').slice(i+5);
-      a.setAttribute('href','#/day?'+q);
-      if(!a.dataset.msDay){ a.dataset.msDay='1';
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash='#/day?'+q; });
-      }
+      a.setAttribute('href','#/day?'+a.getAttribute('href').slice(i+5));
     });
   }
   document.addEventListener('DOMContentLoaded',fix);
