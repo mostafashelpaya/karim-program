@@ -288,6 +288,7 @@ h1{letter-spacing:-.035em}
 /* Coach's site identity, final pass: replaces the old bronze palette everywhere. */
 :root,#root{--c-bg:#0b0e13!important;--c-panel:#10151d!important;--c-panel-2:#121922!important;--c-ink:#f1f4f3!important;--c-ink-2:#ccd1cf!important;--c-muted:#9ba4a1!important;--c-mint:#12b981!important;--c-green:#12b981!important;--c-line:rgba(241,244,243,.14)!important;--c-line-2:rgba(241,244,243,.26)!important}
 html,body{background:#0b0e13!important}
+#root h1,#root h2,#root .karim-title{font-family:'Instrument Serif',Georgia,serif!important;font-weight:300!important;letter-spacing:-.035em!important}
 #root .file-card,#root .karim-block,#root .file-header{background:#10151d!important;border:1px solid rgba(241,244,243,.12)!important}
 #root .karim-row{border-bottom:1px solid rgba(241,244,243,.08)!important}
 #root .karim-row .karim-index{color:#5ceeb8!important}
@@ -306,5 +307,25 @@ html,body{background:#0b0e13!important}
 .rp-bar .rp-btn,.rp-bar button,.rp-bar button *,.rp-bar .rp-btn *,.rp-bar a,.rp-bar a *{color:#f1f4f3!important;-webkit-text-fill-color:#f1f4f3!important;border-color:rgba(241,244,243,.30)!important}
 .rp-bar .rp-ar,.rp-bar .rp-ar *{color:#9ba4a1!important;-webkit-text-fill-color:#9ba4a1!important}
 </style>
+<script id="ms-day-links">
+/* Day links were pointing at https://mostafashelpaya.github.io/day?... (a 404).
+   The program is a hash app, so send them to #/day?... on this page instead. */
+(function(){
+  function fix(){
+    var root=document.getElementById('root'); if(!root) return;
+    root.querySelectorAll('a[href*="/day?"]').forEach(function(a){
+      var i=a.getAttribute('href').indexOf('/day?');
+      if(i<0) return;
+      var q=a.getAttribute('href').slice(i+5);
+      a.setAttribute('href','#/day?'+q);
+      if(!a.dataset.msDay){ a.dataset.msDay='1';
+        a.addEventListener('click',function(e){ e.preventDefault(); location.hash='#/day?'+q; });
+      }
+    });
+  }
+  document.addEventListener('DOMContentLoaded',fix);
+  new MutationObserver(fix).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
